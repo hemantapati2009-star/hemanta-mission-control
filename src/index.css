@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+:root {
+  --bg-obsidian: #0c0d10;
+  --bg-charcoal: #14161b;
+  --bg-parchment: #f4f0e6;
+  --bg-white: #ffffff;
+  --ink-light: #f3f4f6;
+  --ink-muted: #9ca3af;
+  --ink-dark: #141413;
+  --accent-nasa: #fc3d21;
+  --accent-gold: #8f6e2f;
+  --accent-amber: #d99b26;
+}
+
+html {
+  background-color: var(--bg-obsidian);
+  color: var(--ink-light);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-obsidian);
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+}
+
+.font-editorial {
+  font-family: 'Instrument Serif', Georgia, serif;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle architectural grid only for the 100-frame darkroom fallback */
+.bg-parchment-subtle {
+  background-color: #f4f0e6;
+}
+
+/* 100-Frames 3-Row Dissolving Wall (cirschool.org #glimpses mechanics) */
+@keyframes glimpse-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes gt-cross {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  42%,
+  58% {
+    opacity: 1;
+  }
+}
+
+.glimpse-rows {
+  display: grid;
+  gap: clamp(8px, 1vw, 14px);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%);
+}
+
+.glimpse-row {
+  height: clamp(104px, 13vw, 178px);
+  overflow: hidden;
+}
+
+.glimpse-track {
+  display: flex;
+  width: max-content;
+  height: 100%;
+  will-change: transform;
+  animation: glimpse-drift 220s linear infinite;
+}
+
+.glimpse-row--a .glimpse-track {
+  animation-duration: 220s;
+}
+
+.glimpse-row--b .glimpse-track {
+  animation-duration: 265s;
+  animation-direction: reverse;
+}
+
+.glimpse-row--c .glimpse-track {
+  animation-duration: 240s;
+}
+
+.glimpse-row:hover .glimpse-track {
+  animation-play-state: paused;
+}
+
+.glimpse-set {
+  display: flex;
+  flex: none;
+  height: 100%;
+  gap: clamp(8px, 1vw, 14px);
+  padding-right: clamp(8px, 1vw, 14px);
+}
+
+.glimpse-tile {
+  position: relative;
+  height: 100%;
+  flex: none;
+  border-radius: 3px;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: #16181e;
+  transition: filter 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.glimpse-tile--square {
+  aspect-ratio: 1 / 1;
+}
+
+.glimpse-tile--landscape {
+  aspect-ratio: 4 / 3;
+}
+
+.glimpse-tile--portrait {
+  aspect-ratio: 3 / 4;
+}
+
+.glimpse-section:not(.is-tone-flipped) .glimpse-tile:nth-child(even),
+.glimpse-section.is-tone-flipped .glimpse-tile:nth-child(odd) {
+  filter: grayscale(1);
+}
+
+.glimpse-section .glimpse-tile:hover {
+  filter: none !important;
+  z-index: 4;
+}
+
+.glimpse-layer-b {
+  animation: gt-cross 16s ease-in-out infinite;
+}
+
+@keyframes plumeFlicker {
+  0%,
+  100% {
+    opacity: 0.88;
+    transform: scaleY(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleY(1.07);
+  }
+}
+
+.plume-flicker {
+  animation: plumeFlicker 0.16s ease-in-out infinite;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #0c0d10;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(252, 61, 33, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glimpse-track,
+  .glimpse-layer-b,
+  .plume-flicker {
+    animation: none !important;
+  }
+}
